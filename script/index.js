@@ -62,7 +62,7 @@ for(a of friends){
 }
 }
 let loadChat = async () => {
-    let response = await fetch("https://api.openai.com/v1/chat/completions");
+    let response = await fetch("https://api.chatdataset.com/v1/conversations/random");
     let data = await response.json();
     console.log(data);
     return data;
