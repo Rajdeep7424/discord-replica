@@ -61,4 +61,15 @@ for(a of friends){
 
 }
 }
+let loadChat = async () => {
+    let response = await fetch("https://api.openai.com/v1/chat/completions");
+    let data = await response.json();
+    console.log(data);
+    return data;
+
+    } 
 loadFriends();
+document.querySelector('.ai1').children[1].addEventListener('click',()=>{
+    loadChat();
+    
+})
