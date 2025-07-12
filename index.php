@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.cdnfonts.com/css/gg-sans-2" rel="stylesheet">
+    <link rel="stylesheet" href="Backend/index.php">
 </head>
 
 <body>
@@ -18,6 +19,7 @@
 
     <main>
         <div class="hero">
+<div class="nav-wraper">
 
 
             <aside class="left" aria-label="left-side-menu">
@@ -42,13 +44,37 @@
                     <span class="tooltiptext">Download Apps</span>
                 </span>
             </aside>
+                <aside class="nav" aria-label="navigation">
+        
+
+        <section class="st-wrapper" ><div class="Static-text">Find or sart a conversation</div></section>
+
+        <section class="q section-divider">
+            <i class="fa-solid fa-users  fa-bounce" style="color: #9b9ca3;"></i>
+            <p>Friends</p>
+        </section>
+        <section class="q">
+            <i class="fa-solid fa-gauge-high" style="color: #9b9ca3;"></i>
+            Nitro
+        </section>
+        <section class="q">
+            <i class="fa-solid fa-store" style="color: #9b9ca3;"></i>
+            Shop
+        </section>
+        <section class="q1">
+            <div class="q11">
+            <p class="direct-messege">Direct Messages</p>
+            <i class="fa-solid fa-plus" style="color: #9b9ca3;"></i>
+            </div>
+        </section>
+    </aside>
+</div> 
 
 
             
 <div class="ln">
     
 <div class="ln1">
-    <section>Find or sart a conversation</section>
     <header class="w">
         
         <span class="e">
@@ -68,29 +94,25 @@
     </header>
 </div>
 
-    <aside class="nav" aria-label="navigation">
-        <section class="q">
-            <i class="fa-solid fa-users  fa-bounce" style="color: #9b9ca3;"></i>
-            <p>Friends</p>
-        </section>
-        <section class="q">
-            <i class="fa-solid fa-gauge-high" style="color: #9b9ca3;"></i>
-            Nitro
-        </section>
-        <section class="q">
-            <i class="fa-solid fa-store" style="color: #9b9ca3;"></i>
-            Shop
-        </section>
-        <section class="q1">
-            <div class="q11">
-            <p>Direct Messages</p>
-            <i class="fa-solid fa-plus" style="color: #9b9ca3;"></i>
+
+
+    
+<div class="conversation-main">
+    <div class="conversation">
+        <div class="no-chats">There Are no conversations here</div>
+        
+
+    </div>
+    <div class="active-members-panel">
+        <div class="active-members">
+            <h2>Active Members</h2>
+            <div class="active-member-list">
+                <!-- Active members will be dynamically loaded here -->
             </div>
-        </section>
-    </aside>
-    
-    <span class="seprate"></span>
-    
+        </div>
+    </div>
+
+</div>    
     
 </div>
     

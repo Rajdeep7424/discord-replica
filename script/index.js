@@ -30,21 +30,20 @@ let getPhotos = async ()=>{
     return user.picture.large;
 
 }
-let loadFriends = async () => {
-for(a of friends){
-
+let loadFriends = (users) => {
+for(a of users){
     let friend = document.createElement("div");
     friend.className = "friend";
     let friendImg = document.createElement("img");
     let div = document.createElement("div");
     div.className = "friend-name-wrap";
     
-    friendImg.src = await getPhotos();
+    friendImg.src = a.picture;
     friendImg.width = 40;
     friendImg.height = 40;
 
     let friendName = document.createElement("span");
-    friendName.innerText = a;
+    friendName.innerText = a.username;
     let friendRemoveFromChat = document.createElement("img");
     friendRemoveFromChat.src = "resources/remove.svg";
     friendRemoveFromChat.width = 20;
@@ -57,19 +56,38 @@ for(a of friends){
     div.appendChild(friendName);
     friend.appendChild(friendRemoveFromChat);
     document.querySelector(".q1").appendChild(friend);
+    friend.id = a.id;
+
+    friend.addEventListener('click',()=>{
+        console.log("Clicked on friend: " + users[friend.id].username);
+        // Here you can add functionality to open a chat with the friend
+    });
 
 
 }
 }
-let loadChat = async () => {
-    let response = await fetch("https://api.chatdataset.com/v1/conversations/random");
-    let data = await response.json();
-    console.log(data);
-    return data;
 
-    } 
-loadFriends();
+
+
 document.querySelector('.ai1').children[1].addEventListener('click',()=>{
-    loadChat();
+    console.log("Yokoso")
     
 })
+
+console.log("Loading friends...");
+async function handleLoadFriends(){
+fetch('Backend/fetch_users.php').then(respone =>
+{
+    if(!respone.ok){
+        throw new error("Network response was not ok");
+    }
+    return respone.json();
+}
+).then(users =>{
+    console.log(users);
+    loadFriends(users);  
+
+})
+
+}
+handleLoadFriends();
