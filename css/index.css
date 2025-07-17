@@ -1,18 +1,32 @@
-    *{
+*{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     font-family: sans-serif,Arial, Helvetica;
+    color:white;
+}
+.loading-screen{
+    position: fixed;
+    visibility: hidden;
+    top:0px;
+    left:0px;
+    background-color: #000;
+    width: 100%;
+    /* height :100%; */
+    z-index: 10;
+
 }
 body{
 
     background-color: #000000;
     overflow: hidden;
-    height: 100%;
+    /* height: 95vh; */
+
 
 }
 .hero{
     display: flex;
+    height: 95%;
 }
 header{
     color:rgb(163, 162, 162);
@@ -121,7 +135,7 @@ header{
     min-width: 244px;
     max-width: 360px;
     width: auto;
-    height: 95vh;
+    height: 100%;
     max-width: fit-content;
     border-top-left-radius: 10px;
     border-top: 0.005vw solid #ffffff76;
@@ -164,14 +178,15 @@ header{
 .q1{
     margin-top: 4px;
     display: flex;
-    justify-content: space-between;
-    width: 150%;
+    box-sizing: border-box;
+    
+    width: 100%;
     overflow-y: scroll;
     height: 60%;
 
     
     flex-direction: column;
-    max-height: 80vh;
+    max-height: 60vh;
     /* max-width: 100%; */
     gap: 10px;
     border-top:1px solid #ffffff3b;
@@ -281,21 +296,16 @@ header{
     z-index: -1;
     margin-left: 190px;
     opacity: 0;
+
     
 }
 
 .tooltip:hover .tooltiptext {
     visibility: visible;
-    z-index: 2;
+    z-index: 10;
     opacity: 2;
     transition: opacity 0.5s ease-in-out
 
-}
-.account-info{
-    display: flex;
-    position: fixed;
-    bottom: 5px;
-    left: 5px;
 }
 
 .green{
@@ -315,9 +325,8 @@ header{
     overflow: hidden;
     flex-direction: column;
     width: 100%;
-    /* justify-content: space-evenly; */
-    
-
+    min-height: 100%;
+    max-height: 100%;
 }
 
 
@@ -332,6 +341,9 @@ header{
     display: flex;
     flex-direction: column;
     z-index: 5;
+    position: fixed;
+    bottom: 5px;
+    left: 5px;
 }
 .account-info>span{
     margin-bottom: 8px;
@@ -376,22 +388,85 @@ header{
     margin-top:auto ;
     margin-bottom:auto ;
 }
+
 .conversation-main{
     display: flex;
     width: 100%;
     height: 100%;
+    max-height: 100%;
 }
 .conversation{
-    width:70%;
+    width:75%;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: hidden;
+    
 }
-.active-members.panel{
+
+.conversation-content{
+    position: relative;
     width: 100%;
+    max-height: 100%;
+    height: 90vh;
+    padding: 30px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-y: scroll;
+    
+    scrollbar-width:1px;
+    scroll-margin: 0px;
+    scrollbar-color: #00000000 transparent;
+}
+.chat-user{
+    color:white;
+    margin-top: 20px;
+    font-size: 30px;
+    align-self: flex-start;
+
+}
+.active-members-panel{
+    background-color: #0c0c0e;
+    width: 30%;
+    height: 100%;
+
+    padding: 35px;
 }
 .no-chats{
-    color: #fff;
+    color: #adacaceb;
+    /* align-self: center; */
     place-self: center;
 }
 .active-members>h2{
     color: white;
+    font-size: 20px;
+    
 }
+.btn{
+    width:50px;
+    height:30px;
+    align-self: center;
+    
+    cursor: pointer;
+}
+.btn:hover{
+    scale:95%;
+    transition: 0.2s all ease-in-out ;
+}
+.btn:active{
+        scale: 105%;
+        background-color: #bebdbd;
+}
+.aig>i{
+    cursor: pointer;
+}
+.aig>i:hover{
+    /*opacity: 0.8;*/
+    scale: 125%;
+    transition: 0.2s all ease-in-out ;
+}
+.aig>i:active{
+    scale: 85%;
+    transition: 0.2s all ease-in-out ;
 
+}

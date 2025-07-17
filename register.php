@@ -1,0 +1,16 @@
+<!-- <?php require "header.php"?> -->
+<link rel="stylesheet" href="css/register.css">
+
+<div class="register">
+    <form class="r-form">
+        <h2>Create an Account</h2>
+        <p>we're so excited to have you here!</p>
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required>
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" required>
+        <label for="password">Password</label>
+        <input type="text" name="password" id="password" required> <br>
+        <button type="submit" >Register</button>
+    </form>
+</div>

@@ -1,8 +1,19 @@
+
 let users = ["Rajdeep", "MiG", "Anshika", "Prerna"];
 let userAvatar = "https://random-image-pepebigotes.vercel.app/api/random-image";
 let insertBeforeElement = document.querySelector(".left").children[1];
+let settingIcon = document.querySelector("#setting");
+let logoutButton = document.querySelector("#logout");
 
-let friends = ["Gurjant","Aryan","Sahil","Aman","Sahil","Rajdeep","Arjan","Aman"];
+// Assign Event Listeners
+
+settingIcon.addEventListener("click", () => {
+    document.querySelector(".setting-panel").classList.toggle("settings-hidden");
+})
+logoutButton.addEventListener("click", () => {
+    console.log("Logout");
+    window.location.href='Backend/handle_logout.php';
+})
 
 for(const a of users){
     let user=document.createElement("div");
@@ -22,23 +33,27 @@ for(const a of users){
     user.appendChild(userImg);
     document.querySelector(".left").insertBefore(user,insertBeforeElement);
 }
-let getPhotos = async ()=>{
-    let response = await fetch("https://randomuser.me/api/?gender=male");
-    let data = await response.json();
-    let user = data.results[0];
-    console.log(user.picture.large);
-    return user.picture.large;
+let getChats = async ()=>{
+    fetch('Backend/get_messege.php').then((response)=>{
+        if(!response){
+            throw new Error("Could not load chats");
+        }
+        return response.json();
 
+    }).then((a)=>{
+      handleChat(a.messeges);
+    });
+    
 }
 let loadFriends = (users) => {
-for(a of users){
+for( let a of users){
     let friend = document.createElement("div");
     friend.className = "friend";
     let friendImg = document.createElement("img");
     let div = document.createElement("div");
     div.className = "friend-name-wrap";
-    
-    friendImg.src = a.picture;
+    let username = a.username
+    friendImg.src = a.image;
     friendImg.width = 40;
     friendImg.height = 40;
 
@@ -59,35 +74,54 @@ for(a of users){
     friend.id = a.id;
 
     friend.addEventListener('click',()=>{
-        console.log("Clicked on friend: " + users[friend.id].username);
+        console.log("Clicked on friend: " + username);
+        getChats();
         // Here you can add functionality to open a chat with the friend
     });
 
 
 }
 }
-
-
-
-document.querySelector('.ai1').children[1].addEventListener('click',()=>{
-    console.log("Yokoso")
+function failedUsers(){
+    let friend = document.createElement("section");
+    friend.innerText = "Could not load Messeges"
+    friend.style.alignSelf = "flex-start"
+    friend.style.color = "white"
+    let btn = document.createElement('button')
+    btn.innerText = 'Retry'
+    btn.classList = 'btn'
+    document.querySelector(".q1").appendChild(friend);
+    document.querySelector(".q1").appendChild(btn);
     
-})
+    btn.addEventListener("click",()=>{
+        handleLoadFriends();
+    })
 
-console.log("Loading friends...");
+}
+function handleChat(m){
+    let pdiv=document.querySelector('.conversation-content');
+    
+     
+    console.assert()
+    let div = document.createElement("div");
+    div.className="chat-user"
+    div.innerText = m[0].content;
+    pdiv.firstElementChild.style.visibility = "hidden"
+    pdiv.appendChild(div);
+    pdiv.style.justifyContent = "flex-end";
+}
+
 async function handleLoadFriends(){
 fetch('Backend/fetch_users.php').then(respone =>
-{
+{   
     if(!respone.ok){
-        throw new error("Network response was not ok");
+        
+        failedUsers();
+        throw new Error("Network response was not ok");
     }
     return respone.json();
 }
 ).then(users =>{
-    console.log(users);
-    loadFriends(users);  
-
-})
-
-}
+    loadFriends(users);
+})}
 handleLoadFriends();

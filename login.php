@@ -1,0 +1,17 @@
+<?php
+session_start();
+?>
+<link rel="stylesheet" href="css/login.css">
+
+<div class="login">
+    <form class="ln-form" id="ll">
+        <h2>Welcome back!</h2>
+        <p>we're so excited to see you again!</p>
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required><br>
+        <label for="password">Password</label>
+        <input type="text" name="password" id="password" required> <br>
+        <button  id="submit">Log In</button>
+    </form>
+</div>
+<script src="login.js"></script>

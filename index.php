@@ -1,3 +1,6 @@
+<?php require "header.php";
+//require 'Backend/index.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,13 +8,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Discord Replica</title>
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/index.css" >
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.cdnfonts.com/css/gg-sans-2" rel="stylesheet">
-    <link rel="stylesheet" href="Backend/index.php">
+    <link href="css/setting.css" rel="stylesheet">
 </head>
-
 <body>
+
+<div class="loading-screen"></div>
     <header>
         <i class="fa-solid fa-users fa-bounce" style="color: #9b9ca3;"></i>
         <p>Friends</p>
@@ -47,7 +51,7 @@
                 <aside class="nav" aria-label="navigation">
         
 
-        <section class="st-wrapper" ><div class="Static-text">Find or sart a conversation</div></section>
+        <section class="st-wrapper" ><div class="Static-text">Find or start a conversation</div></section>
 
         <section class="q section-divider">
             <i class="fa-solid fa-users  fa-bounce" style="color: #9b9ca3;"></i>
@@ -99,13 +103,15 @@
     
 <div class="conversation-main">
     <div class="conversation">
-        <div class="no-chats">There Are no conversations here</div>
-        
+        <div class="conversation-content">
+            <div class="no-chats">There are no friends online at this time. Check back later!</div>
+            
+        </div>
 
     </div>
     <div class="active-members-panel">
         <div class="active-members">
-            <h2>Active Members</h2>
+            <h2>Active now</h2>
             <div class="active-member-list">
                 <!-- Active members will be dynamically loaded here -->
             </div>
@@ -146,10 +152,36 @@
                     <span class="aig">
                         <i class="fa-solid fa-microphone"></i>
                         <i class="fa-solid fa-headphones"></i>
-                        <i class="fa-solid fa-gear"></i>
+                        <i class="fa-solid fa-gear" id="setting"></i>
                     </span>
                 </span>
             </section>
+        </div>
+        <div class="setting-panel settings-hidden">
+            <div class="settings-container">
+                <div class="settings-tab-container">
+                    <input type="search" name="settings-search" id="settings-search" placeholder="Search">
+                    <div class="settings-tabs">
+                        <div class="settings-tab">
+                            <span style="color: white">Settings</span>
+                        </div>
+                        <div class="settings-tab">
+                            <span style="color: white">Profile</span>
+                        </div>
+                        <div class="settings-tab">
+                            <span style="color: white">Appearance</span>
+                        </div>
+                        <div class="settings-tab">
+                            <span style="color: white">Settings</span>
+                        </div>
+                        <div class="settings-tab">
+                            <span  id="logout">Log Out</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-description"></div>
+                <div class="settings-escape"></div>
+            </div>
         </div>
         
     </main>

@@ -1,40 +1,17 @@
 <?php
-$serverName = "localhost";
-$username = "root";
-$password = ""; // Change this to your actual password if needed
-@
+require 'connection.php';
 $userApi="https://randomuser.me/api/?gender=male";
-//Creating a connection
-$conn = mysqli_connect($serverName, $username, $password);
 
-if(!$conn){
-    die("Connection failed: " . mysqli_connect_errot());
-}
-else{
-    echo "Connected successfully <br>";
-}
-
-$database = "discord_replica";
-$createDBQuery = "CREATE DATABASE IF NOT EXISTS $database";
-$createTableQuery = "CREATE TABLE IF NOT EXISTS $database.users(
-    id INT(11) AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
-    picture VARCHAR(255),
-    onlineStatus  BOOLEAN NOT NULL DEFAULT 1,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    UNIQUE KEY (username)
-)";
-
-
-mysqli_query($conn,$createDBQuery);
-mysqli_query($conn,$createTableQuery);
-
-function putUserData ($userApi){ 
-
-for($i=0;$i<50;$i++){
-
-$response = file_get_contents($userApi);
+function putUserData ($userApi,$conn){
+     $context=stream_context_create([
+        'http'  =>  ["timeout" => 5]]
+     );
+    
+     
+for($i=0;$i<200;$i++){
+    
+        
+        $response = file_get_contents($userApi,false,$context);
 
     if($response === false){
         die("Error fetching user data");
@@ -54,25 +31,32 @@ $response = file_get_contents($userApi);
     } else {
         echo "User data is available<br>";
     }
-
+    $username=$userdata['results'][0]['login']['username'];
+    $password=$userdata['results'][0]['login']['password'];
+    $email=$userdata['results'][0]['email'];
+    $country=$userdata['results'][0]['location']['country'];
+    $state=$userdata['results'][0]['location']['state'];
+    $phone=$userdata['results'][0]['phone'];
+    $age=$userdata['results'][0]['dob']['age'];
     $name =  $userdata['results'][0]['name']['first'] . " " . $userdata['results'][0]['name']['last'];
     $img =  $userdata['results'][0]['picture']['large'];
 
-    $username = mysqli_real_escape_string($conn,$name);
-    $picture = mysqli_real_escape_string($conn,$img);
 
-    $insertQuery = "INSERT INTO $database.users (username, picture) VALUES ('$username', '$img')";
+    try {
 
-    if(mysqli_query($conn,$insertQuery)){
-        echo "User $name inserted successfully <br>";
-    } else {
-        echo "Error inserting user: " . mysqli_error($conn) . "<br>";
+    $insertQuery = $conn->prepare("INSERT INTO users (email,username,password,name,image,country,state,age) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    $insertQuery->execute([$email,$username,password_hash($password,PASSWORD_DEFAULT),$name,$img,$country,$state,$age]);
+    }catch (PDOException $e){
+
+        echo "Error inserting user: " . $e->getMessage() . "<br>";
     }
 
     
 }
 
 }
+
+//putUserData($userApi,$pdo);
 
 
 ?>

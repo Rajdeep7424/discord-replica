@@ -1,0 +1,35 @@
+.setting-panel{
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+
+    left:0;
+    top:0;
+    background-color: black;
+    z-index: 6;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+.settings-hidden{
+    visibility: hidden;
+    opacity: 0;
+}
+
+.settings-tab{
+    padding: 10px;
+}
+#logout{
+    border: 1px  solid transparent;
+    border-radius: 10px;
+    padding: 10px;
+    color: #ed705d;
+}
+#logout:hover{
+    color: white;
+    background-color: rgba(221, 42, 42, 0.88);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+}
