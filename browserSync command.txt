@@ -1,0 +1,2 @@
+
+browser-sync start --proxy "localhost/php/discord-replica" --files "*.html" "*.php" "css/*.css" "js/*.js" "Backend/*.php"

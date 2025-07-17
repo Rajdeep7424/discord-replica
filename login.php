@@ -12,6 +12,7 @@ session_start();
         <label for="password">Password</label>
         <input type="text" name="password" id="password" required> <br>
         <button  id="submit">Log In</button>
+        <a href="register.php">Create a new account</a>
     </form>
 </div>
 <script src="login.js"></script>

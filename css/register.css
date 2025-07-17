@@ -50,3 +50,6 @@
     border-radius: 8px;
     font-size: 1rem;
 }
+form>a{
+    color: rgb(88, 101, 242);
+}

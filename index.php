@@ -13,7 +13,6 @@
     <link href="https://fonts.cdnfonts.com/css/gg-sans-2" rel="stylesheet">
     <link href="css/setting.css" rel="stylesheet">
 </head>
-<body>
 
 <div class="loading-screen"></div>
     <header>
@@ -55,7 +54,7 @@
 
         <section class="q section-divider">
             <i class="fa-solid fa-users  fa-bounce" style="color: #9b9ca3;"></i>
-            <p>Friends</p>
+            Friends
         </section>
         <section class="q">
             <i class="fa-solid fa-gauge-high" style="color: #9b9ca3;"></i>
@@ -122,7 +121,11 @@
     
 </div>
     
-    <section class="account-info">
+    <section class="aci">
+        
+    </section>
+
+    <section class="account-info-vc">
                 <span class="ai1">
                     <span>
                         <p class="green">
@@ -185,6 +188,19 @@
         </div>
         
     </main>
+<div class="start-chat-container hidden">
+
+    <div class="start-chat-container-click"></div>
+
+
+    <div class="start-chat">
+
+        <input type="search" name="start-chat" id="start-chat" placeholder="Where would you like to go">
+        <!-- <p>Previous Channels</p> -->
+        <div class="chat-search-results "id="csr"></div>
+    </div>
+
+</div>
 
 <script src="script/index.js"></script>
 

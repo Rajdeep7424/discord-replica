@@ -1,4 +1,3 @@
-<!-- <?php require "header.php"?> -->
 <link rel="stylesheet" href="css/register.css">
 
 <div class="register">
@@ -12,5 +11,6 @@
         <label for="password">Password</label>
         <input type="text" name="password" id="password" required> <br>
         <button type="submit" >Register</button>
+        <a href="login.php">Log into your account</a>
     </form>
 </div>

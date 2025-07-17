@@ -4,8 +4,49 @@ let userAvatar = "https://random-image-pepebigotes.vercel.app/api/random-image";
 let insertBeforeElement = document.querySelector(".left").children[1];
 let settingIcon = document.querySelector("#setting");
 let logoutButton = document.querySelector("#logout");
+let startChat = document.querySelector(".st-wrapper");
+let startChatContainer = document.querySelector(".start-chat-container");
+let chatSearch = document.querySelector("#start-chat");
 
 // Assign Event Listeners
+
+
+chatSearch.addEventListener("input", function(eb) {
+    console.log(chatSearch.value);
+    // console.log(eb.keyCode);
+    fetch('Backend/handleSearchFriend.php',{
+        method: 'POST',headers:{
+            'Content-type': 'application/json'
+        },body: JSON.stringify({chatSearch: chatSearch.value})
+    }).then(res => res.json()).then(data =>{
+            let div = document.getElementById("csr");
+            div.innerHTML = '';
+        if (data.length > 0){
+            data.forEach(e => {
+                // console.log(e.name);
+            let div1 = document.createElement('div');
+            let div2 = document.createElement('div');
+            let div3 = document.createElement('div');
+            let div4 = document.createElement('img');
+
+
+            div1.className = "s-results";
+            div2.innerText = e.name;
+            div3.innerText = e.username;
+            div4.src = e.image;
+            div4.style.width = "50px";
+            div4.style.height = "50px";
+            div4.style.borderRadius = "50%";
+
+                div1.appendChild(div4);
+                div1.appendChild(div2);
+                div1.appendChild(div3);
+
+                div.appendChild(div1);
+            })
+        }})
+})
+
 
 settingIcon.addEventListener("click", () => {
     document.querySelector(".setting-panel").classList.toggle("settings-hidden");
@@ -14,6 +55,16 @@ logoutButton.addEventListener("click", () => {
     console.log("Logout");
     window.location.href='Backend/handle_logout.php';
 })
+startChatContainer.children[0].addEventListener("click", () => {
+    console.log("StartChat");
+    startChatContainer.classList.toggle("hidden")
+    // startChatContainer.removeEventListener("click", `() => {})
+})
+startChat.addEventListener("click", () => {
+    console.log("StartChat");
+    startChatContainer.classList.toggle("hidden");
+    });
+
 
 for(const a of users){
     let user=document.createElement("div");
