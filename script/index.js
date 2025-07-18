@@ -188,3 +188,43 @@ fetch('Backend/fetch_users.php').then(respone =>
     loadFriends(users);
 })}
 handleLoadFriends();
+
+
+
+
+
+
+// Get the ESC icon element
+const escIcon = document.querySelector(".esc");
+
+// Add click event to hide settings panel
+escIcon.addEventListener("click", () => {
+    document.querySelector(".setting-panel").classList.add("settings-hidden");
+});
+
+// 1. First get a reference to the panel element
+const settingPanel = document.querySelector(".setting-panel");
+
+// 2. ESC key handler function
+function handleEscKey(event) {
+    if (event.key === "Escape") {
+        // Check if panel is currently visible
+        if (!settingPanel.classList.contains("settings-hidden")) {
+            settingPanel.classList.add("settings-hidden");
+            console.log("ESC key pressed - panel hidden"); // For debugging
+        }
+    }
+}
+
+// 3. Add event listener (make sure this runs after DOM loads)
+document.addEventListener("DOMContentLoaded", function() {
+    // Existing ESC icon click handler
+    document.querySelector(".esc").addEventListener("click", function() {
+        settingPanel.classList.add("settings-hidden");
+    });
+    
+    // Add keyboard listener
+    document.addEventListener("keydown", handleEscKey);
+    
+    console.log("Event listeners added"); // For debugging
+});

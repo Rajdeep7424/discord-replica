@@ -5,7 +5,7 @@
     display: flex;
     left:0;
     top:0;
-    background-color: rgb(56, 55, 55);
+    background-color: #000000;
     z-index: 6;
     opacity: 1;
     transition: opacity 0.2s ease;
@@ -17,7 +17,14 @@
 
 .settings-tab-container{
     gap: 2rem;
-    padding: 2rem;
+    padding: 4rem;
+}
+.settings-tab-container>input{
+    background-color: #000000;
+    border-radius: 8px;
+    border: 1px solid rgb(85, 85, 85);
+    padding: 10px;
+    font-weight: 700;
 }
 .settings-tab{
     padding: 10px;
@@ -33,4 +40,13 @@
     text-shadow: 1px 1px 1px black;
     cursor: pointer;
     transition: all 0.2s ease;
+}
+.esc{
+    font-size: 3rem;
+    position: fixed;
+    left: 95%;
+    top: 3%;
+}
+.esc:hover{
+    cursor: pointer;
 }
