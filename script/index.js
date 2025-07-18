@@ -246,3 +246,6 @@ document.addEventListener("DOMContentLoaded", function() {
 setAccountInfo();
 handleLoadFriends();
 >>>>>>> Stashed changes
+setAccountInfo();
+handleLoadFriends();
+>>>>>>> Stashed changes
