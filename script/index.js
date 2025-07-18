@@ -243,3 +243,6 @@ document.addEventListener("DOMContentLoaded", function() {
     console.log("Event listeners added"); // For debugging
 });
 
+setAccountInfo();
+handleLoadFriends();
+>>>>>>> Stashed changes
