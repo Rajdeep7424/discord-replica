@@ -206,9 +206,6 @@ function setAccountInfo(){
         console.log(accountInfo);
 
 }
-<<<<<<< Updated upstream
-
-// <<<<<<< Updated upstream
 
 // Get the ESC icon element
 const escIcon = document.querySelector(".esc");
@@ -244,4 +241,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     console.log("Event listeners added"); // For debugging
 });
+setAccountInfo();
+handleLoadFriends();
+
 
