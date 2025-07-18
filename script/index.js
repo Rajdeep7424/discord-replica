@@ -13,32 +13,44 @@ let chatSearch = document.querySelector("#start-chat");
 
 chatSearch.addEventListener("input", function(eb) {
     console.log(chatSearch.value);
+    let div = document.getElementById("csr");
+    div.innerHTML = '';
+    if (chatSearch.value == "") {
+        return;
+    }
     // console.log(eb.keyCode);
     fetch('Backend/handleSearchFriend.php',{
         method: 'POST',headers:{
             'Content-type': 'application/json'
         },body: JSON.stringify({chatSearch: chatSearch.value})
     }).then(res => res.json()).then(data =>{
-            let div = document.getElementById("csr");
-            div.innerHTML = '';
         if (data.length > 0){
             data.forEach(e => {
                 // console.log(e.name);
             let div1 = document.createElement('div');
             let div2 = document.createElement('div');
             let div3 = document.createElement('div');
-            let div4 = document.createElement('img');
+            let img = document.createElement('img');
+            let lazyImg = document.createElement('img');
+
 
 
             div1.className = "s-results";
             div2.innerText = e.name;
             div3.innerText = e.username;
-            div4.src = e.image;
-            div4.style.width = "50px";
-            div4.style.height = "50px";
-            div4.style.borderRadius = "50%";
+            img.src = 'resources/0.png';
+            lazyImg.src = e.image;
 
-                div1.appendChild(div4);
+
+            lazyImg.onload=() =>{
+                img.src = lazyImg.src;
+            }
+
+            img.style.width = "50px";
+            img.style.height = "50px";
+            img.style.borderRadius = "50%";
+
+                div1.appendChild(img);
                 div1.appendChild(div2);
                 div1.appendChild(div3);
 

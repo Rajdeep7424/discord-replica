@@ -1,4 +1,4 @@
-<?php 
+<?php
 $serverName = "localhost";
 $username = "root";
 $password = ""; // Change this to your actual password if needed
@@ -18,8 +18,6 @@ try{
     // $conn = mysqli_connect($serverName, $username, $password,"discord_replica");
 }
 catch(PDOException $e){
-    echo "dd";
-
     $response = [
         'status' => 'error',
         'eror_code' => $e->getCode(),
@@ -32,3 +30,4 @@ catch(PDOException $e){
 
 
 }
+
