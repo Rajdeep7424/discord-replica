@@ -19,12 +19,22 @@ function register() {
     ).then(res => res.json()).then(
         (data) => {
             if (data.status == 'success') {
-                console.log(data.message);
+                email.value = '';
+                password.value = '';
+                username.value = '';
+                document.getElementById('form-h2').innerText = 'Account Created Successfully';
+                document.getElementById('form-p2').innerText = 'Redirecting to Login page' ;
+                setTimeout( ()=>{
+                    window.location.href = 'login.php';
+                },3000)
+
+
 
                 // window.location.replace('index.html');
                 // window.location.href = "index.php";
                 }else if(data.status == 'error') {
-                console.log(data.message);
+                document.getElementById('form-h2').innerText = data.error;
+
             }
         })
 }

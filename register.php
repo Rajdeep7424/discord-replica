@@ -3,8 +3,8 @@
 
 <div class="register">
     <form class="r-form">
-        <h2>Create an Account</h2>
-        <p>we're so excited to have you here!</p>
+        <h2 id="form-h2">Create an Account</h2>
+        <p id="form-p2">we're so excited to have you here!</p>
         <label for="email">Email</label>
         <input type="email" name="email" id="email" required>
         <label for="username">Username</label>

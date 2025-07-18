@@ -13,37 +13,50 @@ if ($data) {
     $email = filter_var($data['email'], FILTER_SANITIZE_EMAIL);
     $password = $data['password'];
     $password = password_hash($password, PASSWORD_DEFAULT);
-    if (!$username || !$email ) {
+    if ( !$email ) {
 //        http_response_code(400);
-        echo json_encode(['error' => 'Invalid email']);
+        echo json_encode(['status' => 'error','error' => 'Invalid email']);
+        exit;
+    }
+    elseif (!$username){
+        echo json_encode(['status' => 'error','error' => 'Invalid username']);
         exit;
     }
 } else {
-    echo json_encode(['error' => 'Invalid email']);
+    echo json_encode(['status' => 'error','error' => 'Invalid email']);
     die();
 }
 //$email = '';
 try {
-    $query = $conn->prepare('SELECT
-    (EXISTS(SELECT 1 FROM users WHERE email = ?)
-        OR
-    (EXISTS(SELECT 2 FROM users WHERE name = ?        
-    )) AS exist');
-    $query->execute([$email,$username]);
+    $query = $conn->prepare('SELECT (EXISTS(SELECT 1 FROM users WHERE email = ?))AS exist');
+    $query1 = $conn->prepare('SELECT (EXISTS(SELECT 1 FROM users WHERE username = ?))AS exist');
+    $query->execute([$email]);
+    $query1->execute([$username]);
     $row= $query->fetch();
+    $row1= $query1->fetch();
+
     $results = $row['exist'];
+    $results1 = $row1['exist'];
 
     if ($results == 1) {
         echo json_encode(['status'=>'error','error' => 'Email already exists']);
     }
-    elseif($results==2){
+    elseif($results1==1){
         echo json_encode(['status'=>'error','error' => 'Username already exists']);
     }
     else{
+        try {
+
         $query = $conn->prepare('INSERT INTO users (username, email, password) VALUES (?, ?, ?)');
         $results = $query->execute([$username, $email, $password]);
         if ($results) {
-            json_encode(['status'=>'success','message'=>'User created']);
+            echo json_encode(['status'=>'success','message'=>'User created']);
+            exit();
+        }
+           }catch(PDOException $e){
+            echo json_encode(['status'=>'error','message'=>$e->getMessage()]);
+
+
         }
     }
 
