@@ -1,5 +1,5 @@
 <?php require "header.php";
-//require 'Backend/index.php';
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -72,7 +72,7 @@
             </div>
         </section>
     </aside>
-</div> 
+</div>
 
 
             
@@ -215,7 +215,7 @@
     <div class="start-chat">
 
         <input type="search" name="start-chat" id="start-chat" placeholder="Where would you like to go">
-        <!-- <p>Previous Channels</p> -->
+
         <div class="chat-search-results "id="csr"></div>
     </div>
 
