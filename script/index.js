@@ -8,6 +8,8 @@ let startChat = document.querySelector(".st-wrapper");
 let startChatContainer = document.querySelector(".start-chat-container");
 let chatSearch = document.querySelector("#start-chat");
 
+
+
 // Assign Event Listeners
 
 
@@ -187,12 +189,23 @@ fetch('Backend/fetch_users.php').then(respone =>
 ).then(users =>{
     loadFriends(users);
 })}
-handleLoadFriends();
 
+function setAccountInfo(){
+    let accountInfoName = document.querySelector("#aci-name");
+    let accountInfoStatus = document.querySelector("#aci-status");
+    let img = document.getElementsByClassName("aimg")[0];
+    let accountInfo = JSON.parse(localStorage.getItem("accountInfo"));
+    let lazyimg = document.createElement("img");
+    if(accountInfo){
+        accountInfoName.innerText = accountInfo.name;
+        lazyimg.src = accountInfo.image;
+        img.src = 'resources/0.png';
+    // accountInfoStatus.innerText = localStorage.getItem("status");
+    }
+    console.log(accountInfoName);
+        console.log(accountInfo);
 
-
-
-
+}
 
 // Get the ESC icon element
 const escIcon = document.querySelector(".esc");
@@ -222,9 +235,11 @@ document.addEventListener("DOMContentLoaded", function() {
     document.querySelector(".esc").addEventListener("click", function() {
         settingPanel.classList.add("settings-hidden");
     });
-    
+
     // Add keyboard listener
     document.addEventListener("keydown", handleEscKey);
-    
+
     console.log("Event listeners added"); // For debugging
 });
+setAccountInfo();
+handleLoadFriends();

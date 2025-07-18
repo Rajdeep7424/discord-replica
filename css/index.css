@@ -364,6 +364,8 @@ header{
 }
 .aimg{
     border-radius: 40px;
+    width:40px;
+    height:40px;
 }
 .ais1{
     display: flex;
@@ -559,7 +561,21 @@ header{
 }
 .aci-status{
     color: gray;
+    /*white-space: nowrap;*/
+    /*overflow: hidden;*/
+    /*text-overflow: ellipsis;*/
+    font-size: 1rem;
+
 }
+#aci-name{
+    width: 120px;
+    height: 30px;
+    white-space: nowrap;
+    color: white;
+    text-overflow: ellipsis;
+    /*overflow: hidden;*/
+}
+
 .aci-s1{
     display: flex;
     flex-direction: column;

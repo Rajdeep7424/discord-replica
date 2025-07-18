@@ -19,13 +19,11 @@ function login() {
         (data) => {
             if (data.status == 'success') {
                 sessionStorage.setItem('session_token',data.session_token);
-                sessionStorage.setItem('user',JSON.stringify({username:data.username,name:data.name
-                ,sid:data.sid
-                }));
-                // window.location.replace('index.html');
+                sessionStorage.setItem('user',JSON.stringify({username:data.username,name:data.name,image:data.image}));
+                localStorage.setItem('accountInfo',JSON.stringify({username:data.username,name:data.name,image:data.image}));
                 window.location.href = "index.php";
-            // }else if(data.status == 'error') {
-                console.log(data.message);
+            }else if(data.status == 'error') {
+
             }
     })
 }

@@ -125,10 +125,10 @@
     <section class="aci">
 
         <span class="ais1">
-            <img src="resources/image.png" alt="user-avatar" width="40px" class="aimg" >
+            <img src="resources/image.png" alt="user-avatar"  class="aimg" >
             <span class="aci-s1">
-                <p>MiG</p>
-                <p class="aci-status">Hey! I'm using Discord</p>
+                <p id="aci-name"></p>
+                <p class="aci-status" id="aci-status">Hey! I'm using Discord</p>
             </span>
         </span>
 

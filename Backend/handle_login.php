@@ -30,7 +30,7 @@ else{
 }
 //$email = '';
 try {
-        $query = $conn->prepare('SELECT password ,username ,name FROM users WHERE email = ?');
+        $query = $conn->prepare('SELECT password ,username ,name ,image FROM users WHERE email = ?');
         $query->execute([$email]);
         $results = $query->fetch();
         if($results){
@@ -42,7 +42,7 @@ try {
 
             echo json_encode(['status'=>'success','message'=>'Logged In Successfully',
                 'session_token'=>$_SESSION['session_token'],'username'=>$_SESSION['username'],
-                'name'=>$_SESSION['name'],'sid' =>session_id()??'dd']);
+                'name'=>$_SESSION['name'],'image' => $results['image']]);
             exit();
 
 
