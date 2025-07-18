@@ -50,6 +50,10 @@
     border-radius: 8px;
     font-size: 1rem;
 }
+.r-form>button:hover{
+    background-color: rgb(40, 53, 190);
+    cursor: pointer;
+}
 form>a{
     color: rgb(88, 101, 242);
 }
