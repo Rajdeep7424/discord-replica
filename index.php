@@ -13,6 +13,7 @@
     <link href="https://fonts.cdnfonts.com/css/gg-sans-2" rel="stylesheet">
     <link href="css/setting.css" rel="stylesheet">
 </head>
+<body>
 
 <div class="loading-screen"></div>
     <header>
