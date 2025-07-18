@@ -30,7 +30,7 @@ body{
 }
 header{
     color:rgb(163, 162, 162);
-    width: fit-content;
+    /* width: fit-content; */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -134,10 +134,10 @@ header{
     color: grey;
     border-right: #ffffff76 solid 1px;
     min-width: 244px;
-    max-width: 360px;
     width: auto;
     height: 100%;
     max-width: fit-content;
+ 
     border-top-left-radius: 10px;
     border-top: 0.005vw solid #ffffff76;
     border-left: 0.005vw solid #ffffff76;
@@ -241,7 +241,6 @@ header{
 
 .e{
     width: 100%;
-    height: 30px;
     display: flex;
     justify-content: space-between;
     place-items: center;
@@ -337,7 +336,6 @@ header{
     border: 0.005vw solid #ffffff3b;
     border-radius: 10px;
     padding: 18px;
-    border-radius: 8px;
     display: flex;
     flex-direction: column;
     z-index: 6;
@@ -374,7 +372,6 @@ header{
 .ais1>span{
     display: flex;
     align-items: center;
-
     gap: 10px;
 }
 .aim{
@@ -546,4 +543,28 @@ header{
     cursor: pointer;
     display: flex;
     gap: 20px;
+}
+.aci{
+    color: grey;
+    background-color: #0b0b0d;
+    border: 0.005vw solid #ffffff3b;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    z-index: 4;
+    position: fixed;
+    gap: 1rem;
+    bottom: 5px;
+    left: 5px;
+}
+.aci-status{
+    color: gray;
+}
+.aci-s1{
+    display: flex;
+    flex-direction: column;
+    width: 8vw;
+    overflow:hidden;
+    height: 3rem;
+    align-items: baseline !important;
 }
