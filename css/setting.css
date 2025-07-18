@@ -3,11 +3,9 @@
     height: 100vh;
     width: 100vw;
     display: flex;
-    justify-content: center;
-
     left:0;
     top:0;
-    background-color: black;
+    background-color: rgb(56, 55, 55);
     z-index: 6;
     opacity: 1;
     transition: opacity 0.2s ease;
@@ -17,19 +15,22 @@
     opacity: 0;
 }
 
+.settings-tab-container{
+    gap: 2rem;
+    padding: 2rem;
+}
 .settings-tab{
     padding: 10px;
+    font-weight: 500;
 }
 #logout{
-    border: 1px  solid transparent;
-    border-radius: 10px;
-    padding: 10px;
-    color: #ed705d;
+    color: #ff2200;
+    font-weight: bolder;
 }
-#logout:hover{
+.logout:hover{
     color: white;
-    background-color: rgba(221, 42, 42, 0.88);
+    background-color: rgb(173, 22, 22);
+    text-shadow: 1px 1px 1px black;
     cursor: pointer;
     transition: all 0.2s ease;
-
 }

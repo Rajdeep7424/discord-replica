@@ -177,6 +177,7 @@
 
         <div class="setting-panel settings-hidden">
             <div class="settings-container">
+                <i class="esc fa-regular fa-circle-xmark" style="color: #a2a0a0;"></i>
                 <div class="settings-tab-container">
                     <input type="search" name="settings-search" id="settings-search" placeholder="Search">
                     <div class="settings-tabs">
@@ -192,8 +193,8 @@
                         <div class="settings-tab">
                             <span style="color: white">Settings</span>
                         </div>
-                        <div class="settings-tab">
-                            <span  id="logout">Log Out</span>
+                        <div class="settings-tab logout">
+                            <span class="logout"  id="logout">Log Out</span>
                         </div>
                     </div>
                 </div>
