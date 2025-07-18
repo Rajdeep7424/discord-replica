@@ -174,7 +174,7 @@
                     </span>
                 </span>
             </section>
-
+        </div>
         <div class="setting-panel settings-hidden">
             <div class="settings-container">
                 <i class="esc fa-regular fa-circle-xmark" style="color: #a2a0a0;"></i>

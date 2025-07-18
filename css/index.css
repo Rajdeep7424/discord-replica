@@ -330,7 +330,7 @@ header{
 
 
 .account-info-vc{
-    visibility: hidden;
+    /*visibility: hidden;*/
     color: grey;
     background-color: #0b0b0d;
     border: 0.005vw solid #ffffff3b;
@@ -338,7 +338,7 @@ header{
     padding: 18px;
     display: flex;
     flex-direction: column;
-    z-index: 4;
+    z-index: 6;
     position: fixed;
     bottom: 5px;
     left: 5px;
