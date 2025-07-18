@@ -206,6 +206,7 @@ function setAccountInfo(){
         console.log(accountInfo);
 
 }
+<<<<<<< Updated upstream
 // <<<<<<< Updated upstream
 
 // Get the ESC icon element
@@ -246,6 +247,7 @@ document.addEventListener("DOMContentLoaded", function() {
 setAccountInfo();
 handleLoadFriends();
 >>>>>>> Stashed changes
+=======
 setAccountInfo();
 handleLoadFriends();
 >>>>>>> Stashed changes
