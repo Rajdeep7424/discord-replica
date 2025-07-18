@@ -118,15 +118,29 @@
         </div>
     </div>
 
-</div>    
+</div>
     
 </div>
     
     <section class="aci">
-        
+
+        <span class="ais1">
+            <img src="resources/image.png" alt="user-avatar" width="40px" class="aimg" >
+            <span class="aci-s1">
+                <p>MiG</p>
+                <p class="aci-status">Hey! I'm using Discord</p>
+            </span>
+        </span>
+
+        <span class="aig">
+            <i class="fa-solid fa-microphone"></i>
+            <i class="fa-solid fa-headphones"></i>
+            <i class="fa-solid fa-gear" id="setting"></i>
+        </span>
+
     </section>
 
-    <section class="account-info-vc">
+            <section class="account-info-vc">
                 <span class="ai1">
                     <span>
                         <p class="green">
@@ -160,7 +174,7 @@
                     </span>
                 </span>
             </section>
-        </div>
+
         <div class="setting-panel settings-hidden">
             <div class="settings-container">
                 <div class="settings-tab-container">
