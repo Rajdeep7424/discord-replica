@@ -160,7 +160,7 @@
                     </span>
                 </span>
             </section>
-        </div>
+</div>
         <div class="setting-panel settings-hidden">
             <div class="settings-container">
                 <div class="settings-tab-container">
