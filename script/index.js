@@ -206,6 +206,7 @@ function setAccountInfo(){
         console.log(accountInfo);
 
 }
+// <<<<<<< Updated upstream
 
 // Get the ESC icon element
 const escIcon = document.querySelector(".esc");
