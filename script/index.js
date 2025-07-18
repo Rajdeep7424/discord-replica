@@ -206,6 +206,7 @@ function setAccountInfo(){
         console.log(accountInfo);
 
 }
+<<<<<<< Updated upstream
 
 // <<<<<<< Updated upstream
 
