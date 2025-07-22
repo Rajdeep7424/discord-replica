@@ -18,6 +18,7 @@ function login() {
     ).then(res => res.json()).then(
         (data) => {
             if (data.status == 'success') {
+
                 sessionStorage.setItem('user',JSON.stringify({username:data.username,name:data.name,image:data.image}));
                 localStorage.setItem('accountInfo',JSON.stringify({username:data.username,name:data.name,image:data.image}));
                 console.log(data);

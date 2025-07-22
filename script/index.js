@@ -209,6 +209,11 @@ function setAccountInfo(){
         accountInfoName.innerText = accountInfo.name;
         lazyimg.src = accountInfo.image;
         img.src = 'resources/0.png';
+
+        lazyimg.onload(
+
+            img.src= lazyimg.src
+        )
     // accountInfoStatus.innerText = localStorage.getItem("status");
     }
     console.log(accountInfoName);
@@ -230,8 +235,10 @@ function throttle(func,time){
 }}
 
 function connectToWebSocket() {
-    if(ws== null) {
+    let ws;
+    if(ws) {
         let ws = new WebSocket(`ws://localhost:8080}`);
+console.log(ws);
     }
     return ws;
 }
@@ -278,4 +285,5 @@ setAccountInfo();
 handleLoadFriends();
 
 ws = connectToWebSocket();
+ws.send('dd')
 
