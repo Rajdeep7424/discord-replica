@@ -125,7 +125,7 @@
     <section class="aci">
 
         <span class="ais1">
-            <img src="resources/image.png" alt="user-avatar"  class="aimg" >
+            <img  alt="user-avatar"  class="aimg" >
             <span class="aci-s1">
                 <p id="aci-name"></p>
                 <p class="aci-status" id="aci-status">Hey! I'm using Discord</p>
@@ -202,8 +202,7 @@
                     </div>
                 </div>
                 <div class="settings-description"></div>
-                <div class="settings-escape"></div>
-            </div>
+                <div class="settings-escape"></div></div>
         </div>
         
     </main>
