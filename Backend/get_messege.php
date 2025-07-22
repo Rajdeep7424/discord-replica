@@ -59,13 +59,13 @@ try{
 
     
 
-    echo json_encode(['messeges' => array_reverse($messeges)]);
+    echo json_encode(['status'=> 'success','messeges' => array_reverse($messeges)]);
 
 
 }
 catch(PDOException $e){
     http_response_code(400);
-    echo json_encode(['error' => $e->getMessage()]);
+    echo json_encode(['status'=>'error','error' => $e->getMessage()]);
 }
 
 ?>

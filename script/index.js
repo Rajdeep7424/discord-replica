@@ -229,6 +229,13 @@ function throttle(func,time){
         },time)
 }}
 
+function connectToWebSocket() {
+    if(ws== null) {
+        let ws = new WebSocket(`ws://localhost:8080}`);
+    }
+    return ws;
+}
+
 
 // Get the ESC icon element
 const escIcon = document.querySelector(".esc");
@@ -270,4 +277,5 @@ document.addEventListener("DOMContentLoaded", function() {
 setAccountInfo();
 handleLoadFriends();
 
+ws = connectToWebSocket();
 
