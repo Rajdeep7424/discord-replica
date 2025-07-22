@@ -210,10 +210,9 @@ function setAccountInfo(){
         lazyimg.src = accountInfo.image;
         img.src = 'resources/0.png';
 
-        lazyimg.onload(
+        lazyimg.onLoad=()=>{
+            img.src= lazyimg.src}
 
-            img.src= lazyimg.src
-        )
     // accountInfoStatus.innerText = localStorage.getItem("status");
     }
     console.log(accountInfoName);
