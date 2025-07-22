@@ -18,11 +18,12 @@ function login() {
     ).then(res => res.json()).then(
         (data) => {
             if (data.status == 'success') {
-                sessionStorage.setItem('session_token',data.session_token);
                 sessionStorage.setItem('user',JSON.stringify({username:data.username,name:data.name,image:data.image}));
                 localStorage.setItem('accountInfo',JSON.stringify({username:data.username,name:data.name,image:data.image}));
+                console.log(data);
                 window.location.href = "index.php";
             }else if(data.status == 'error') {
+                console.log(data);
 
             }
     })

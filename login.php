@@ -1,5 +1,8 @@
 <?php
 session_start();
+if(isset($_COOKIE['remember_tokens'])){
+    header('location: index.php');
+}
 ?>
 <link rel="stylesheet" href="css/login.css">
 

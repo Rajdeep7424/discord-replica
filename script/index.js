@@ -1,4 +1,9 @@
 
+
+
+
+
+
 let users = ["Rajdeep", "MiG", "Anshika", "Prerna"];
 let userAvatar = "https://random-image-pepebigotes.vercel.app/api/random-image";
 let insertBeforeElement = document.querySelector(".left").children[1];
