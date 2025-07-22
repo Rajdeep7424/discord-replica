@@ -18,13 +18,17 @@ let chatSearch = document.querySelector("#start-chat");
 // Assign Event Listeners
 
 
-chatSearch.addEventListener("input", function(eb) {
+chatSearch.addEventListener("input", throttle(
+    function() {
+
     console.log(chatSearch.value);
+
     let div = document.getElementById("csr");
     div.innerHTML = '';
     if (chatSearch.value == "") {
         return;
     }
+
     // console.log(eb.keyCode);
     fetch('Backend/handleSearchFriend.php',{
         method: 'POST',headers:{
@@ -64,7 +68,7 @@ chatSearch.addEventListener("input", function(eb) {
                 div.appendChild(div1);
             })
         }})
-})
+},700));
 
 
 settingIcon.addEventListener("click", () => {
@@ -212,8 +216,25 @@ function setAccountInfo(){
 
 }
 
+
+function throttle(func,time){
+    console.log(time)
+
+    let timeout;
+    return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(()=>{
+
+            func.apply(this, args);
+        },time)
+}}
+
+
 // Get the ESC icon element
 const escIcon = document.querySelector(".esc");
+
+
+
 
 // Add click event to hide settings panel
 escIcon.addEventListener("click", () => {
