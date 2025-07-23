@@ -9,6 +9,8 @@
         <input type="email" name="email" id="email" required>
         <label for="username">Username</label>
         <input type="text" name="username" id="username" required>
+        <label for="name">Display Name</label>
+        <input type="text" name="name" id="name">
         <label for="password">Password</label>
         <input type="text" name="password" id="password" required> <br>
         <button type="submit" id="submit" >Register</button>
