@@ -12,7 +12,7 @@
         <label for="name">Display Name</label>
         <input type="text" name="name" id="displayname">
         <label for="password">Password</label>
-        <input type="text" name="password" id="password" required>
+        <input type="password" name="password" id="password" required>
         <button type="submit" id="submit" >Register</button>
         <a href="login.php" >Log into your account</a>
     </form>
