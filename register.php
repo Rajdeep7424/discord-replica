@@ -10,9 +10,9 @@
         <label for="username">Username</label>
         <input type="text" name="username" id="username" required>
         <label for="name">Display Name</label>
-        <input type="text" name="name" id="name">
+        <input type="text" name="name" id="displayname">
         <label for="password">Password</label>
-        <input type="text" name="password" id="password" required> <br>
+        <input type="text" name="password" id="password" required>
         <button type="submit" id="submit" >Register</button>
         <a href="login.php" >Log into your account</a>
     </form>
