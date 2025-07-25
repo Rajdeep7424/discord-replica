@@ -68,3 +68,6 @@ i{
     top: 35%;
     right: 4%;
 }
+i:hover{
+    cursor: pointer;
+}
