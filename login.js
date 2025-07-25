@@ -36,3 +36,10 @@ btnSubmit.addEventListener('click', e => {
 
     });
 
+const togglePass = document.getElementById('togglePass');
+const pass = document.getElementById('password');
+togglePass.addEventListener("click",function(){
+    const type = pass.getAttribute("type") === "password"?"text":"password";
+    pass.setAttribute("type",type);
+    this.classList.toggle("bi-eye");
+});

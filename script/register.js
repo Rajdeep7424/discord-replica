@@ -1,6 +1,7 @@
 let email=document.getElementById('email');
 let password=document.getElementById('password');
 let username=document.getElementById('username');
+let displayname = document.getElementById('displayname')
 
 let btnSubmit=document.getElementById('submit');
 function register() {
@@ -9,6 +10,7 @@ function register() {
         email: email.value,
         password: password.value,
         username: username.value,
+        displayname: displayname.value,
     };
     console.log(formData);
     fetch('Backend/handle_register.php', {
@@ -22,6 +24,7 @@ function register() {
                 email.value = '';
                 password.value = '';
                 username.value = '';
+                displayname.value = '';
                 document.getElementById('form-h2').innerText = 'Account Created Successfully';
                 document.getElementById('form-p2').innerText = 'Redirecting to Login page' ;
                 setTimeout( ()=>{

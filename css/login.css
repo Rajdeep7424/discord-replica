@@ -22,7 +22,7 @@
     font-weight: bolder;
     gap: 1rem;
 }
-.ln-form>input{
+input{
     background-color: rgb(30,31,34);
     border: none;
     color: white;
@@ -56,4 +56,18 @@
 }
 form>a{
     color: rgb(88, 101, 242);
+}
+.pass-container{
+    position: relative;
+}
+.pass-container>input{
+    width: 100%;
+}
+i{
+    position:absolute;
+    top: 35%;
+    right: 4%;
+}
+i:hover{
+    cursor: pointer;
 }
