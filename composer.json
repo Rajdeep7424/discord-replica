@@ -5,6 +5,8 @@
         }
     },
     "require": {
-        "cboden/ratchet": "^0.4"
+        "cboden/ratchet": "^0.4",
+      "ext-gmp": "*",
+      "ext-pdo": "*"
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 $serverName = "localhost";
 $username = "root";
 $password = ""; // Change this to your actual password if needed
@@ -26,11 +27,13 @@ $context=stream_context_create([
         'http'  =>  ["timeout" => 5]]
      );
 
+
 try {
-    $query = "SELECT id,username,image FROM discord_replica.users LIMIT 20";
+    $query = "SELECT id,username,image FROM discord_replica.users ORDER BY id DESC LIMIT 20";
     $result = mysqli_query($conn, $query);
     if (!$result) {
         die("Query failed: " . mysqli_error($conn));
+
     }
 
     $users = array();
@@ -63,4 +66,3 @@ try {
 }
 
 
-?> 

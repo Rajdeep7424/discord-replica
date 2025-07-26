@@ -19,11 +19,21 @@ function login() {
         (data) => {
             if (data.status == 'success') {
 
-                sessionStorage.setItem('user',JSON.stringify({username:data.username,name:data.name,image:data.image}));
-                localStorage.setItem('accountInfo',JSON.stringify({username:data.username,name:data.name,image:data.image}));
+                sessionStorage.setItem('user',JSON.stringify({
+                    username:data.username,
+                    name:data.name,
+                    image:data.image,
+                    id:data.id
+                }));
+                localStorage.setItem('accountInfo',JSON.stringify(
+            {username:data.username,
+                name:data.name,
+                image:data.image,
+                id:data.id
+            }));
                 console.log(data);
                 window.location.href = "index.php";
-            }else if(data.status == 'error') {
+            }else if(data.status === 'error') {
                 console.log(data);
 
             }

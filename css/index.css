@@ -417,11 +417,24 @@ header{
     scroll-margin: 0px;
     scrollbar-color: #00000000 transparent;
 }
+
 .chat-user{
     color:white;
     margin-top: 20px;
     font-size: 30px;
     align-self: flex-start;
+
+}
+#sendMsgInput{
+    position: absolute !important;
+    bottom: 10px;
+
+    width: 100%;
+    height: auto;
+
+    padding: 10px;
+    color: white;
+    border-radius: 10px;
 
 }
 .active-members-panel{

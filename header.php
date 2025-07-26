@@ -8,12 +8,10 @@ if(!isset($_SESSION['user_id']) AND isset($_COOKIE['remember_token'])) {
     list($selector, $validator) = explode(':', $token);
 
 
-    if (!empty($pdo)) {
-        $stm = $pdo->prepare("SELECT * FROM remember_tokens WHERE selector = ? AND expires_at >= NOW()");
+    $stm = $pdo->prepare("SELECT * FROM remember_tokens WHERE selector = ? AND expires_at >= NOW()");
     $stm->execute([$selector]);
-    }
     $result = $stm->fetch();
-    if(empty($result) AND hash_equals($result['hash_validator'],hash('sha256',$validator)) ) {
+    if(!empty($result) AND hash_equals($result['hash_validator'],hash('sha256',$validator)) ) {
         $_SESSION['user_id'] = $result['user_id'];
 
         $this->rotateRememberToken($result['user_id'], $selector);

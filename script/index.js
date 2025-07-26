@@ -12,7 +12,10 @@ let logoutButton = document.querySelector("#logout");
 let startChat = document.querySelector(".st-wrapper");
 let startChatContainer = document.querySelector(".start-chat-container");
 let chatSearch = document.querySelector("#start-chat");
-
+// if(document.cookie === 'friends'){
+//     friends = JSON.parse(localStorage.getItem("friends"));
+// }
+let currentCid = null;
 
 
 // Assign Event Listeners
@@ -89,6 +92,7 @@ startChat.addEventListener("click", () => {
     });
 
 
+
 for(const a of users){
     let user=document.createElement("div");
     user.className="tooltip";
@@ -107,16 +111,12 @@ for(const a of users){
     user.appendChild(userImg);
     document.querySelector(".left").insertBefore(user,insertBeforeElement);
 }
-let getChats = async ()=>{
-    fetch('Backend/get_messege.php').then((response)=>{
-        if(!response){
-            throw new Error("Could not load chats");
-        }
-        return response.json();
-
-    }).then((a)=>{
-      handleChat(a.messeges);
-    });
+let getChats = async (id)=>{
+    if(ws !== null){
+        ws.send(JSON.stringify({
+            action:'start_conversation',
+            with_user:id}));
+    }
     
 }
 let loadFriends = (users) => {
@@ -148,8 +148,8 @@ for( let a of users){
     friend.id = a.id;
 
     friend.addEventListener('click',()=>{
-        console.log("Clicked on friend: " + username);
-        getChats();
+        console.log("Clicked on friend: " + username +"  "+a.id);
+        getChats(a.id);
         // Here you can add functionality to open a chat with the friend
     });
 
@@ -169,6 +169,8 @@ function failedUsers(){
     
     btn.addEventListener("click",()=>{
         handleLoadFriends();
+
+
     })
 
 }
@@ -189,7 +191,6 @@ async function handleLoadFriends(){
 fetch('Backend/fetch_users.php').then(respone =>
 {   
     if(!respone.ok){
-        
         failedUsers();
         throw new Error("Network response was not ok");
     }
@@ -211,14 +212,11 @@ function setAccountInfo(){
         img.src = 'resources/0.png';
 
         lazyimg.onload=()=>{
-            img.src= lazyimg.src
-            console.log('dddddddd')
-        }
+            img.src= lazyimg.src}
 
     // accountInfoStatus.innerText = localStorage.getItem("status");
     }
-    console.log(accountInfoName);
-        console.log(accountInfo);
+
 
 }
 
@@ -236,18 +234,12 @@ function throttle(func,time){
 }}
 
 function connectToWebSocket() {
-    let ws;
-    if(ws) {
-        let ws = new WebSocket(`ws://localhost:8080}`);
-console.log(ws);
-    }
-    return ws;
+    return new WebSocket("ws://localhost:8080");
 }
 
 
 // Get the ESC icon element
 const escIcon = document.querySelector(".esc");
-
 
 
 
@@ -284,7 +276,56 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 setAccountInfo();
 handleLoadFriends();
-
+let uid = JSON.parse(localStorage.getItem("accountInfo")).id
+console.log(uid )
+let wsIsOpen =false;
 ws = connectToWebSocket();
-ws.send('dd')
+ws.onopen = ()=> {
+    wsIsOpen = true;
 
+ws.send(JSON.stringify({
+    action:'auth',
+    userId:uid
+}));
+console.log('sent')
+}
+
+
+ws.onmessage = (e) => {
+let msg = JSON.parse(e.data);
+    console.log(msg)
+if(msg!==null){
+    let chatDiv = document.querySelector(".conversation-content");
+    if(msg.action === "conversation_ready"){
+        currentCid = msg.cid;
+        console.log(currentCid);
+        chatDiv.innerHTML = "";
+        let sendMsgInput =document.createElement('input');
+        sendMsgInput.type = "text";
+        sendMsgInput.placeholder = "Your Message Here" ;
+        sendMsgInput.id = "sendMsgInput";
+        sendMsgInput.style.placeSelf = "flex-end";
+        sendMsgInput.addEventListener('keyup', (e)=>{
+            if(e.key === "Enter"){
+               if(sendMsgInput.value!==''){
+                   ws.send(JSON.stringify({
+                       action:'send_message',
+                       cid: currentCid,
+                       content: sendMsgInput.value
+
+                   }))
+               }
+
+            }
+        })
+        chatDiv.appendChild(sendMsgInput);
+        chatDiv.style.placeItems = "flex-end"
+        }
+        else if(msg.action === "new_message"){
+        let newmsg = document.createElement("div");
+        newmsg.innerText = msg.content;
+
+
+        }
+    }
+}

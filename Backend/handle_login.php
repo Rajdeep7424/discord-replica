@@ -50,7 +50,7 @@ try {
                 $result = $stm->execute([$_SESSION['user_id'],$selector,$validator,$expires]);
             echo json_encode(['status'=>'success','message'=>'Logged In Successfully',
                 'username'=>$_SESSION['username'],
-                'name'=>$_SESSION['name'],'image' => $results['image']]);
+                'name'=>$_SESSION['name'],'image' => $results['image'],'id'=>$_SESSION['user_id']]);
 
             exit();
 
