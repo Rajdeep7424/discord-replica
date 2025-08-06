@@ -35,17 +35,13 @@ if ($data) {
 try {
     $query = $conn->prepare('SELECT (EXISTS(SELECT 1 FROM users WHERE email = ?))AS exist');
     $query1 = $conn->prepare('SELECT (EXISTS(SELECT 1 FROM users WHERE username = ?))AS exist');
-    $query2 = $conn->prepare('SELECT(EXISTS(SELECT 1 FROM users WHERE displayname = ?)) AS exist');
     $query->execute([$email]);
     $query1->execute([$username]);
-    $query2->execute([$displayname]);
     $row= $query->fetch();
     $row1= $query1->fetch();
-    $row2= $query2->fetch();
 
     $results = $row['exist'];
     $results1 = $row1['exist'];
-    $reuslts2 = $row2['exist'];
 
     if ($results == 1) {
         echo json_encode(['status'=>'error','error' => 'Email already exists']);
@@ -53,13 +49,10 @@ try {
     elseif($results1==1){
         echo json_encode(['status'=>'error','error' => 'Username already exists']);
     }
-    elseif($reuslts2==1){
-        echo json_encode(['status'=>'error','error' => 'Displayname already exists']);
-    }
     else{
         try {
 
-        $query = $conn->prepare('INSERT INTO users (username, email, password, displayname) VALUES (?, ?, ?, ?)');
+        $query = $conn->prepare('INSERT INTO users (username, email, password, name) VALUES (?, ?, ?, ?)');
         $results = $query->execute([$username, $email, $password, $displayname]);
         if ($results) {
             echo json_encode(['status'=>'success','message'=>'User created']);
