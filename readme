@@ -25,16 +25,18 @@ The interesting part isn't the UI — it's the WebSocket layer. Messages don't p
 
 ## Who built what
 
-This was a two-person project, and the git history reflects it:
+This was a two-person project, and the full git history reflects it:
 
 | | Commits | Lines changed |
 |---|---|---|
-| **Gurjant Bains** | 12 | +3,727 / −191 |
-| **Rajdeep** | 8 | +99 / −20 |
+| **Gurjant Bains** | 34 | +3,457 / −477 |
+| **Rajdeep** | 17 | +810 / −92 |
 
-**Gurjant Bains** built the backend and the real-time layer — the PDO connection and all the `Backend/` handlers (login, register, logout, user search, message fetch), the Ratchet server in `src/Chat.php` and `bin/server.php`, the main chat interface in `script/index.js` and `script/Chat.js`, and the login flow.
+Roughly four-fifths of the code by volume is Gurjant's, and the split follows the architecture closely.
 
-**Rajdeep** built the registration flow and the authentication UI — `register.php`, `script/register.js`, `css/register.css` and `css/login.css`, the show/hide password control on both auth pages, and the display-name field.
+**Gurjant Bains** built the backend and the real-time layer: the PDO connection and every handler in `Backend/` (login, register, logout, user search, message fetch), the Ratchet WebSocket server in `src/Chat.php` and `bin/server.php`, and the core client logic in `script/index.js` and `script/Chat.js`.
+
+**Rajdeep** built the authentication flow and its interface, and worked across the frontend more broadly: `register.php`, `script/register.js`, `css/register.css` and `css/setting.css` as lead author; `css/login.css` and `script/register.js` jointly; plus commits in `index.php`, `header.php`, `login.php`, `login.js` and `css/index.css`. The show/hide password control on both auth pages and the display-name field were his.
 
 ---
 
@@ -81,4 +83,4 @@ Put the project under your Apache or XAMPP web root and open it in a browser. Th
 
 ## Note
 
-The backend and real-time layer are Gurjant's work. My contribution was the registration flow and the authentication UI, as broken down above.
+Gurjant built the backend, the WebSocket server and the core chat logic. I built the authentication flow and worked across the rest of the frontend — pages, styling and the password and display-name controls.
