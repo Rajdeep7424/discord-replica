@@ -1,1 +1,84 @@
-#test idk what to write
+# Discord Replica
+
+A Discord-style chat application in PHP, with a Ratchet WebSocket server for real-time messaging. Built as a two-person learning project.
+
+---
+
+## What it is
+
+A working chat app: register an account, log in, find other users by search, and message them in real time. There's a settings page for account details and a session-based login with cookies.
+
+The interesting part isn't the UI — it's the WebSocket layer. Messages don't poll; they're pushed over a persistent connection handled by a Ratchet server running separately from the PHP pages, with PDO handling the database on both sides.
+
+---
+
+## Tech stack
+
+| Layer | Stack |
+|---|---|
+| Backend | PHP 8, MySQL via PDO |
+| Real-time | Ratchet (`cboden/ratchet`), a PHP WebSocket server |
+| Frontend | Vanilla JavaScript, CSS, no framework |
+| Dev tooling | Composer, BrowserSync |
+
+---
+
+## Who built what
+
+This was a two-person project, and the git history reflects it:
+
+| | Commits | Lines changed |
+|---|---|---|
+| **Gurjant Bains** | 12 | +3,727 / −191 |
+| **Rajdeep** | 8 | +99 / −20 |
+
+**Gurjant Bains** built the backend and the real-time layer — the PDO connection and all the `Backend/` handlers (login, register, logout, user search, message fetch), the Ratchet server in `src/Chat.php` and `bin/server.php`, the main chat interface in `script/index.js` and `script/Chat.js`, and the login flow.
+
+**Rajdeep** built the registration flow and the authentication UI — `register.php`, `script/register.js`, `css/register.css` and `css/login.css`, the show/hide password control on both auth pages, and the display-name field.
+
+---
+
+## Running it
+
+**Requirements:** PHP 8+, Composer, MySQL, and optionally Node for BrowserSync.
+
+**1. Install PHP dependencies**
+
+```bash
+composer install
+```
+
+**2. Create the database**
+
+Create a MySQL database named `discord_replica`, then set your credentials in `Backend/connection.php`. The file ships with `root` and an empty password, which is what XAMPP defaults to locally.
+
+**3. Create the tables**
+
+The app expects at least a `users` table with `username`, `email`, `password` and `name` columns.
+
+**4. Start the WebSocket server**
+
+```bash
+php bin/server.php
+```
+
+This runs separately from the web server and must stay running for messages to work.
+
+**5. Serve the PHP pages**
+
+Put the project under your Apache or XAMPP web root and open it in a browser. There's a `browserSync command.txt` with the live-reload command if you want it during development.
+
+---
+
+## Known limitations
+
+- **Database credentials are hardcoded** in `Backend/connection.php` as `root` with an empty password. That's fine for a local XAMPP setup and wrong for anything public — this should read from environment variables before it's ever deployed.
+- **`Backend/index.php` seeds fake users.** It calls `randomuser.me` in a loop of 200 to populate the database for testing, and `die()`s on any fetch failure. It's a dev utility, not part of the app.
+- **No tests and no migrations.** The schema is created by hand.
+- **Built to learn, not to ship.** The session handling, error handling and validation would all need work before this faced real users.
+
+---
+
+## Note
+
+The backend and real-time layer are Gurjant's work. My contribution was the registration flow and the authentication UI, as broken down above.
